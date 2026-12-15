@@ -78,3 +78,9 @@ Thumbs.db
 .env.*.local
 secrets.json
 config.json
+
+# ======================================
+# 其他文件
+# ======================================
+notes
+conf/app_config.yaml

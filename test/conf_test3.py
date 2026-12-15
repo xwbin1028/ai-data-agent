@@ -1,0 +1,28 @@
+from dataclasses import dataclass
+from pathlib import Path
+from omegaconf import OmegaConf
+
+# 定义封装实体
+@dataclass
+class UserInfo:
+    name: str
+    age: int
+    gender: str
+
+# 定义配置路径
+config_file = Path(__file__).parents[1] / 'conf' / 'conf_test.yaml'
+
+# 加载yaml文件内容
+content = OmegaConf.load(file_=config_file)
+
+# 创建封装结构
+schema = OmegaConf.structured(obj=UserInfo)
+
+# DictConfig 类
+print(type(schema))
+
+# 封装配置内容到配置对象中
+app_config: UserInfo = OmegaConf.to_object(OmegaConf.merge(schema, content))
+
+# 获取配置数据
+print(app_config)
