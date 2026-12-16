@@ -1,7 +1,8 @@
 import asyncio
 import uuid
 from typing import Union
-from qdrant_client.http.models import VectorParams, Distance, PointStruct, UpdateResult, UpdateStatus
+from qdrant_client.http.models import VectorParams, Distance, PointStruct, UpdateResult, UpdateStatus, QueryResponse, \
+    ScoredPoint
 from app.clients.embedding_client_manager import embedding_client_manager
 from app.conf.app_config import app_config, QdrantConfig
 from qdrant_client import AsyncQdrantClient
@@ -25,6 +26,7 @@ class QdrantClientManager:
 
 
 qdrant_client_manager = QdrantClientManager(qdrant_config=app_config.qdrant)
+
 
 if __name__ == "__main__":
     qdrant_client_manager.init()
@@ -79,12 +81,25 @@ if __name__ == "__main__":
             print("在集合中插入新点向量成功")
 
     async def test_async_search():
-        # todo 查询操作完善
-        pass
+        question_vector: list[float] = await embedding_client.aembed_query("丑苹果")
+
+        query_response: QueryResponse = await qdrant_client.query_points(
+            collection_name="qdrant_test",
+            query=question_vector,
+            limit=5,
+            score_threshold=0.3
+        )
+
+        points_list:list[ScoredPoint] = query_response.points
+
+        for scored_point_item in points_list:
+            print(scored_point_item)
+            print(scored_point_item.payload)
 
     async def main():
-        await test_async_collection()        # 先建集合
-        await test_async_upsert()            # 再写入
-        await qdrant_client_manager.close()  # 最后统一关闭
+        await test_async_collection()
+        await test_async_upsert()
+        await test_async_search()
+        await qdrant_client_manager.close()
 
     asyncio.run(main())

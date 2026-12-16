@@ -9,7 +9,7 @@ class EmbeddedClientManager:
 
     def __init__(self, embedding_config: EmbeddingConfig):
         self.embedding_config = embedding_config
-        self.embedding_client: Union[HuggingFaceEndpointEmbeddings, None] = None
+        self.embedding_client: HuggingFaceEndpointEmbeddings | None = None
 
     def _get_embedding_model_url(self):
         return f"http://{self.embedding_config.host}:{self.embedding_config.port}"
@@ -19,6 +19,7 @@ class EmbeddedClientManager:
 
 
 embedding_client_manager = EmbeddedClientManager(embedding_config=app_config.embedding)
+
 
 if __name__ == '__main__':
     embedding_client_manager.init()
@@ -37,7 +38,7 @@ if __name__ == '__main__':
 
     async def test_async():
         vectors: list[float] = await embedding_client.aembed_query("计算机")
-        # print(vectors)
+        print(vectors)
 
         vectors: list[list[float]] = await embedding_client.aembed_documents(["苹果", "香蕉"])
         print(vectors)
