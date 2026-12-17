@@ -1,8 +1,7 @@
 import asyncio
-from typing import Union
 from langchain_huggingface import HuggingFaceEndpointEmbeddings
 
-from app.conf.app_config import app_config, EmbeddingConfig
+from scripts.models.app_config import app_config, EmbeddingConfig
 
 
 class EmbeddedClientManager:

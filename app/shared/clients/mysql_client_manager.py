@@ -1,7 +1,7 @@
 import asyncio
 from sqlalchemy import text
 from sqlalchemy.engine import Result
-from app.conf.app_config import app_config, DBConfig
+from scripts.models.app_config import app_config, DBConfig
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncEngine, async_sessionmaker
 
 

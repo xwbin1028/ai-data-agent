@@ -3,8 +3,8 @@ import uuid
 from typing import Union
 from qdrant_client.http.models import VectorParams, Distance, PointStruct, UpdateResult, UpdateStatus, QueryResponse, \
     ScoredPoint
-from app.clients.embedding_client_manager import embedding_client_manager
-from app.conf.app_config import app_config, QdrantConfig
+from app.shared.clients.embedding_client_manager import embedding_client_manager
+from scripts.models.app_config import app_config, QdrantConfig
 from qdrant_client import AsyncQdrantClient
 
 

@@ -10,7 +10,7 @@ class UserInfo:
     gender: str
 
 # 定义配置路径
-config_file = Path(__file__).parents[1] / 'conf' / 'conf_test.yaml'
+config_file = Path(__file__).parents[0] / 'conf' / 'conf_test.yaml'
 
 # 加载yaml文件内容
 content = OmegaConf.load(file_=config_file)

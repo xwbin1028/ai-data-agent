@@ -75,7 +75,7 @@ class AppConfig:
 
 
 # 定义配置路径
-config_file = Path(__file__).parents[2] / 'conf' / 'app_config.yaml'
+config_file = Path(__file__).parents[1] / 'conf' / 'app_config.yaml'
 
 # 加载yaml文件内容
 context = OmegaConf.load(config_file)

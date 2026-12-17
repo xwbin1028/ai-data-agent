@@ -2,8 +2,8 @@ import asyncio
 import sys
 from pathlib import Path
 from loguru import logger
-from app.conf.app_config import app_config
-from app.core.context import request_id_ctx_var
+from scripts.models.app_config import app_config
+from app.shared.runtime.context import request_id_ctx_var
 
 # 配置日志格式
 log_format = (
@@ -35,11 +35,10 @@ if app_config.logging.file.enable:
     # 1. 获取项目根目录（当前文件所在目录的上层/上层，根据实际结构调整）
     # 核心逻辑：__file__ 是当前文件路径，.parent 向上找根目录
     # 如果你不确定层级，可以打印调试：print(Path(__file__).absolute())
-    PROJECT_ROOT = Path(__file__).parents[2]  # 根据实际项目结构调整
+    PROJECT_ROOT = Path(__file__).parents[3]  # 根据实际项目结构调整
     # 2. 拼接日志路径：项目根目录 / logs / app.log
     LOG_DIR = PROJECT_ROOT / "logs"
     LOG_FILE = LOG_DIR / "app.log"
-
     # 3. 创建日志目录（确保存在）
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 

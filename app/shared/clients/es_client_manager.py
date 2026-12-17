@@ -1,6 +1,6 @@
 import asyncio
 from elastic_transport import ObjectApiResponse
-from app.conf.app_config import app_config, ESConfig
+from scripts.models.app_config import app_config, ESConfig
 from elasticsearch import AsyncElasticsearch, ApiError
 
 
@@ -20,7 +20,7 @@ class ESClientManager:
             await self.es_client.close()
 
 
-esClientManager = ESClientManager(app_config.es)
+es_client_manager = ESClientManager(app_config.es)
 
 if __name__ == "__main__":
     INDEX = "products"
@@ -86,8 +86,8 @@ if __name__ == "__main__":
 
 
     async def main():
-        esClientManager.init()
-        es = esClientManager.es_client
+        es_client_manager.init()
+        es = es_client_manager.es_client
         try:
             await create_index(es)
             await create_doc(es)
@@ -97,7 +97,7 @@ if __name__ == "__main__":
         except ApiError as e:
             print(f"ES 错误: status={e.status_code}, msg={e.message}")
         finally:
-            await esClientManager.close()
+            await es_client_manager.close()
 
 
     asyncio.run(main())
