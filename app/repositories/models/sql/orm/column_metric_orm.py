@@ -1,10 +1,10 @@
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base
+from app.repositories.models.sql.base import Base
 
 
-class ColumnMetricMySQL(Base):
+class ColumnMetricOrm(Base):
     __tablename__ = "column_metric"
 
     column_id: Mapped[str] = mapped_column(

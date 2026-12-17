@@ -2,10 +2,10 @@ from sqlalchemy import String, Text
 from sqlalchemy.types import JSON
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base
+from app.repositories.models.sql.base import Base
 
 
-class ColumnInfoMySQL(Base):
+class ColumnInfoOrm(Base):
     __tablename__ = "column_info"
 
     id: Mapped[str] = mapped_column(
